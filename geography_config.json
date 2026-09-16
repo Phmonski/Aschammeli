@@ -1,0 +1,185 @@
+{
+  "world_map": "map/weltkarte.jpg",
+  "source_svg": "map/midgard.svg",
+  "watercolor_map": "map/Midgardkarte Wasserfarben.jpg",
+  "simulation_file": "midgard_nested_coriolis.py",
+  "overrides_file": "geography_overrides.yaml",
+  "reuse_simulation_geometry": true,
+  "WORLD_RADIUS": 128.0,
+  "SVG_WORLD_CENTER_X": 421.02084,
+  "SVG_WORLD_CENTER_Y": 417.48572526315786,
+  "SVG_WORLD_RADIUS": 1272.3374484210526,
+  "CANONICAL_DX": 0.25,
+  "SOURCE_RENDER_WIDTH": 3368,
+  "GLOBAL_DX": 4.0,
+  "CONTINENT_X0": -45.0,
+  "CONTINENT_Y0": -17.0,
+  "CONTINENT_NX": 90,
+  "CONTINENT_NY": 61,
+  "CONTINENT_DX": 1.0,
+  "CONTINENT_DY": 1.0,
+  "LOCAL_DX": 0.25,
+  "LOCAL_REGIONS": {
+    "alba_chryseia": {
+      "source_labels": ["Alba", "Chryseia"],
+      "margin": 2.0
+    },
+    "eschar": {
+      "source_labels": ["Eschar"],
+      "margin": 2.0
+    },
+    "moravod_waeland": {
+      "source_labels": ["Moravod", "Waeland"],
+      "margin": 2.0
+    },
+    "tegarische_steppe_aran": {
+      "source_labels": ["TegarischeSteppe", "Aran"],
+      "margin": 2.0
+    },
+    "kanthaipan": {
+      "source_labels": ["KanThaiPan"],
+      "margin": 2.5
+    },
+    "nahuatlan": {
+      "source_labels": ["Nahuatlan", "Nahuatlan-2"],
+      "margin": 2.0
+    }
+  },
+  "DETAILED_MAPS": {
+    "alba": {
+      "file": "map/Alba (compressed).jpg",
+      "source_label": "Alba",
+      "usable_rect": [0.01, 0.02, 0.98, 0.98],
+      "mountain_ranges": [
+        {
+          "name": "Penganion",
+          "points": [[0.01, 0.22], [0.14, 0.22], [0.28, 0.24], [0.41, 0.24]],
+          "width": 0.65,
+          "peak": 0.78
+        },
+        {
+          "name": "Atross-Massiv",
+          "points": [[0.01, 0.47], [0.10, 0.48], [0.19, 0.50], [0.27, 0.53]],
+          "width": 0.7,
+          "peak": 0.80
+        },
+        {
+          "name": "Offa-Massiv",
+          "points": [[0.51, 0.36], [0.60, 0.38], [0.69, 0.40]],
+          "width": 0.55,
+          "peak": 0.74
+        }
+      ],
+      "forest_swamp_region": {
+        "name": "central Alba forest and swamp",
+        "points": [[0.23, 0.30], [0.82, 0.30], [0.85, 0.94], [0.32, 0.98], [0.20, 0.60]]
+      }
+    },
+    "chryseia": {
+      "file": "map/Chryseia.png",
+      "source_label": "Chryseia",
+      "usable_rect": [0.03, 0.03, 0.97, 0.91],
+      "mountain_ranges": [
+        {
+          "name": "Melgar-Berge",
+          "points": [[0.36, 0.09], [0.48, 0.07], [0.62, 0.10]],
+          "width": 0.55,
+          "peak": 0.84
+        },
+        {
+          "name": "Chryseia northern mountain belt",
+          "points": [[0.35, 0.23], [0.49, 0.18], [0.64, 0.21], [0.78, 0.26], [0.87, 0.34]],
+          "width": 0.85,
+          "peak": 0.72
+        },
+        {
+          "name": "Myrismos chain",
+          "points": [[0.10, 0.57], [0.20, 0.60], [0.31, 0.66], [0.19, 0.74], [0.13, 0.87]],
+          "width": 0.75,
+          "peak": 0.76
+        },
+        {
+          "name": "Nyktoros",
+          "points": [[0.21, 0.64], [0.25, 0.69], [0.24, 0.75]],
+          "width": 0.6,
+          "peak": 0.86
+        }
+      ]
+    },
+    "waeland": {
+      "file": "map/WaelandCC.JPG",
+      "source_label": "Waeland",
+      "usable_rect": [0.01, 0.01, 0.99, 0.98],
+      "mountain_ranges": [
+        {
+          "name": "Fenn mountain arc",
+          "points": [[0.28, 0.25], [0.35, 0.31], [0.45, 0.36], [0.57, 0.37], [0.69, 0.31], [0.82, 0.27]],
+          "width": 0.75,
+          "peak": 0.74
+        },
+        {
+          "name": "Schädel-Höllen-Trollberge",
+          "points": [[0.54, 0.45], [0.55, 0.55], [0.52, 0.66], [0.50, 0.77], [0.54, 0.91]],
+          "width": 1.05,
+          "peak": 0.82
+        },
+        {
+          "name": "Riesenberge",
+          "points": [[0.40, 0.69], [0.36, 0.79], [0.32, 0.91]],
+          "width": 0.75,
+          "peak": 0.75
+        }
+      ]
+    },
+    "moravod": {
+      "file": "map/Moravod.jpg",
+      "source_label": "Moravod",
+      "usable_rect": [0.05, 0.05, 0.92, 0.90],
+      "mountain_ranges": [
+        {
+          "name": "Pelogora",
+          "points": [[0.42, 0.20], [0.50, 0.14], [0.60, 0.17], [0.65, 0.25], [0.58, 0.34], [0.47, 0.31], [0.42, 0.20]],
+          "width": 0.65,
+          "peak": 0.80
+        }
+      ]
+    },
+    "aran": {
+      "file": "map/Aran.jpg",
+      "source_label": "Aran",
+      "usable_rect": [0.04, 0.03, 0.96, 0.97],
+      "mountain_ranges": [
+        {
+          "name": "Bergland von Darasht",
+          "points": [[0.80, 0.05], [0.77, 0.20], [0.72, 0.36], [0.68, 0.53], [0.72, 0.69], [0.79, 0.84]],
+          "width": 2.0,
+          "peak": 0.86
+        }
+      ]
+    },
+    "kanthaipan": {
+      "file": "map/Kan-Thai-Pan.jpg",
+      "source_label": "KanThaiPan",
+      "usable_rect": [0.03, 0.02, 0.82, 0.98],
+      "mountain_ranges": [
+        {
+          "name": "KanThaiPan western chain (Ho-Schan–Kirin)",
+          "points": [[0.27, -0.03], [0.19, 0.00], [0.13, 0.12], [0.15, 0.24], [0.18, 0.34], [0.10, 0.50], [0.05, 0.68], [0.12, 0.94]],
+          "width": 1.35,
+          "peak": 0.98
+        },
+        {
+          "name": "KanThaiPan eastern chain (Yet-Kuo–Pan-Ku-Tan)",
+          "points": [[0.27, -0.03], [0.36, 0.00], [0.41, 0.10], [0.42, 0.23], [0.45, 0.35], [0.47, 0.43], [0.45, 0.53], [0.43, 0.64], [0.46, 0.77], [0.55, 0.90]],
+          "width": 1.45,
+          "peak": 1.0
+        }
+      ]
+    }
+  },
+  "REFERENCE_TEMPERATURE": 10.0,
+  "POLE_TEMPERATURE_DROP": 20.0,
+  "ELEVATION_LAPSE": 12.0,
+  "COAST_HUMIDITY_SCALE": 3.0,
+  "RANDOM_SEED": 1729
+}

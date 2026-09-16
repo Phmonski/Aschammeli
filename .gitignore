@@ -1,0 +1,37 @@
+# Local environments, caches and editor files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+.DS_Store
+*.egg-info/
+build/
+dist/
+docs/
+
+# Forecasts, local repository copies and historical working material
+runs/
+repositories/
+experiments/
+docs/history/
+.agents/
+.codex/
+
+# Original preprocessing maps are retained locally; runtime needs only the atlas.
+map/*
+!map/README.md
+!map/weltkarte.jpg
+
+# Generated review images are development artifacts.
+generated_geography/validation/
+generated_geography/**/preview.png
+generated_geography/extraction_report.md

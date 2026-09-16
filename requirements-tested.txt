@@ -1,0 +1,8 @@
+# Direct dependency versions in the verified Python 3.14 alpha environment.
+# Optional reproduction constraints: pip install -r requirements.txt -c requirements-tested.txt
+fipy==4.0.3
+numpy==2.5.2
+scipy==1.18.1
+matplotlib==3.11.1
+Pillow==12.3.0
+CairoSVG==2.9.1

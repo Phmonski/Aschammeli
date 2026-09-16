@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "description": "Hand-tuned Midgard lowland climate analogues, not imported station observations. Map positions are normalized on weltkarte.jpg. Seasons follow Midgard's northern calendar.",
+  "portal": {"centre":[0.672,0.025],"radius":[0.11,0.065]},
+  "profiles": [
+    {"name":"Alba", "analogue":"Scotland", "centre":[0.416,0.316], "radius":[0.075,0.080], "winter_c":4,"summer_c":15,"winter_rh":0.83,"summer_rh":0.76,"winter_soil":0.95,"summer_soil":0.85},
+    {"name":"Chryseia", "analogue":"Greece", "centre":[0.416,0.410], "radius":[0.065,0.066], "winter_c":10,"summer_c":26,"winter_rh":0.76,"summer_rh":0.53,"winter_soil":0.80,"summer_soil":0.18},
+    {"name":"Eschar", "analogue":"North Sahara / Egypt", "centre":[0.416,0.608], "radius":[0.130,0.105], "winter_c":16,"summer_c":32,"winter_rh":0.42,"summer_rh":0.25,"winter_soil":0.12,"summer_soil":0.03},
+    {"name":"Moravod", "analogue":"western continental Russia", "centre":[0.650,0.265], "radius":[0.110,0.105], "winter_c":-12,"summer_c":20,"winter_rh":0.78,"summer_rh":0.68,"winter_soil":0.60,"summer_soil":0.70},
+    {"name":"Waeland", "analogue":"Scandinavia", "centre":[0.511,0.227], "radius":[0.060,0.100], "winter_c":-7,"summer_c":15,"winter_rh":0.81,"summer_rh":0.74,"winter_soil":0.65,"summer_soil":0.80},
+    {"name":"Aran", "analogue":"Persia / Iran", "centre":[0.638,0.550], "radius":[0.092,0.085], "winter_c":6,"summer_c":29,"winter_rh":0.59,"summer_rh":0.32,"winter_soil":0.45,"summer_soil":0.10},
+    {"name":"Tegarische Steppe", "analogue":"Mongolia", "centre":[0.666,0.405], "radius":[0.080,0.105], "winter_c":-22,"summer_c":19,"winter_rh":0.62,"summer_rh":0.48,"winter_soil":0.18,"summer_soil":0.25},
+    {"name":"KanThaiPan", "analogue":"East Asian monsoon lowlands", "centre":[0.810,0.590], "radius":[0.092,0.140], "winter_c":9,"summer_c":28,"winter_rh":0.60,"summer_rh":0.86,"winter_soil":0.35,"summer_soil":1.0},
+    {"name":"Rawindra", "analogue":"India", "centre":[0.631,0.820], "radius":[0.100,0.160], "winter_c":23,"summer_c":29,"winter_rh":0.54,"summer_rh":0.88,"winter_soil":0.30,"summer_soil":1.0},
+    {"name":"Buluga", "analogue":"Australian dry interior", "centre":[0.323,0.894], "radius":[0.125,0.085], "winter_c":16,"summer_c":28,"winter_rh":0.46,"summer_rh":0.38,"winter_soil":0.25,"summer_soil":0.14},
+    {"name":"Buluga wet north", "analogue":"Australian tropical fringe", "centre":[0.301,0.717], "radius":[0.060,0.100], "winter_c":23,"summer_c":28,"winter_rh":0.66,"summer_rh":0.88,"winter_soil":0.55,"summer_soil":1.0},
+    {"name":"Erainn", "analogue":"Ireland", "centre":[0.326,0.365], "radius":[0.065,0.085], "winter_c":6,"summer_c":16,"winter_rh":0.83,"summer_rh":0.78,"winter_soil":0.95,"summer_soil":0.90},
+    {"name":"Nahuatlan", "analogue":"humid tropical jungle", "centre":[0.100,0.555], "radius":[0.100,0.125], "winter_c":24,"summer_c":28,"winter_rh":0.84,"summer_rh":0.89,"winter_soil":0.95,"summer_soil":1.0},
+    {"name":"Valian", "analogue":"Malta / Gibraltar", "centre":[0.510,0.440], "radius":[0.045,0.080], "winter_c":13,"summer_c":25,"winter_rh":0.76,"summer_rh":0.67,"winter_soil":0.80,"summer_soil":0.25},
+    {"name":"Tuomela", "analogue":"ice-world portal", "centre":[0.672,0.025], "radius":[0.130,0.070], "winter_c":-27,"summer_c":-12,"winter_rh":0.68,"summer_rh":0.76,"winter_soil":0.15,"summer_soil":0.25}
+  ]
+}
