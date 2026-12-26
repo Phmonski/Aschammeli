@@ -31,9 +31,22 @@ The selected region's centre is used when no centre is supplied. Coordinates are
 Midgard map coordinates, not kilometres. Domains crossing the world rim are rejected.
 
 Open the desktop launcher with `bash launch.sh`. Enter a forecast centre in
-Midgard map coordinates or use the centre of a predefined region. The viewer
-shows altitude slices and clicked-point temperature, humidity, and
-three-component wind profiles.
+Midgard map coordinates or use the centre of a predefined region. Open saved
+forecasts with `bash launch.sh view-3d RUN_DIRECTORY`.
+
+- **Map** shows the lowest model layer or a horizontal slice at an altitude
+  above mean sea level (MSL). Click to select an atmospheric column.
+- **Cross-section** shows the east–west or north–south section through that
+  column using the model's terrain-following heights.
+- **3D** places those slices above the terrain in a rotatable view. Choose
+  **Cloud water and ice** to see a sample of cloud cells with at least
+  0.05 g/kg of condensate. The dashed line marks the selected altitude along
+  the cross-section. Axis labels show physical distances.
+
+Use the timeline to scrub or play the saved frames. **Point profile** shows
+temperature, humidity, and three-component wind at the nearest saved 3D time.
+Surface and 3D output can have different cadences. The viewer selects the
+nearest recorded time when switching between them.
 
 ```sh
 # Review prepared inputs, then execute them

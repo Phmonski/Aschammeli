@@ -20,7 +20,9 @@ bash launch.sh run-3d --centre-x 0 --centre-y 0 --sounding fair \
 bash launch.sh view-3d runs/fair-smoke
 ```
 
-Open the desktop launcher with `bash launch.sh`. Use `bash launch.sh regions`
+Open the desktop launcher with `bash launch.sh`. The forecast viewer has
+interactive maps, vertical cross-sections, and a rotatable 3D cloud view.
+Use `bash launch.sh regions`
 to list predefined regions and `bash launch.sh run-3d --help` for forecast
 settings. Completed forecasts can be queried by location, time, and altitude
 with `query-3d`.

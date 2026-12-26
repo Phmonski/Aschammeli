@@ -207,6 +207,7 @@ class AtmosphereArchiveTests(unittest.TestCase):
         from weather.atmosphere.archive import AtmosphereRun
 
         AtmosphereRun.read.cache_clear()
+        AtmosphereRun.read_field.cache_clear()
         self.temp.cleanup()
 
     def test_netcdf_archive_roundtrip(self):
@@ -255,6 +256,43 @@ class AtmosphereArchiveTests(unittest.TestCase):
         axis = draw_map(AtmosphereRun(self.path), figure, 0, "absolute_pressure")
         self.assertIn("lowest model layer", axis.get_title())
         self.assertEqual(figure.axes[1].get_ylabel(), "Pa")
+
+    def test_viewer_sections_follow_terrain_and_render_cloud_cells(self):
+        from matplotlib.backends.backend_agg import FigureCanvasAgg
+        from matplotlib.figure import Figure
+        from weather.atmosphere.archive import AtmosphereRun
+        from weather.atmosphere.plotting import (
+            draw_section,
+            draw_volume,
+            section_values,
+        )
+
+        volume = dict(self.volume, qc=np.zeros_like(self.volume["temperature"]))
+        volume["qi"] = np.zeros_like(volume["qc"])
+        volume["qc"][6, 2, 4] = 0.0004
+        self.writer.write("volume", 60, volume)
+        run = AtmosphereRun(self.path)
+        self.assertIn("qc", run.fields(60, "volume"))
+        with patch.object(run, "read", side_effect=AssertionError("Full frame read")):
+            for east_west, cell in ((True, 4), (False, 2)):
+                height, values, _, units = section_values(
+                    run, 60, "cloud_condensate", 2, 4, east_west
+                )
+                self.assertAlmostEqual(
+                    height[6, cell], volume["height_msl"][6, 2, 4] / 1000, places=6
+                )
+                self.assertAlmostEqual(values[6, cell], 0.4)
+                self.assertEqual(units, "g/kg dry air")
+            figure = Figure()
+            canvas = FigureCanvasAgg(figure)
+            axis = draw_section(run, figure, 60, "temperature", 3000, 2, 4, False)
+            self.assertIn("North", axis.get_xlabel())
+            canvas.draw()
+            figure.clear()
+            axis = draw_volume(run, figure, 60, "cloud_condensate", 3000, 2, 4, True)
+            self.assertEqual(axis.name, "3d")
+            self.assertEqual(axis.collections[-1].get_array().size, 1)
+            canvas.draw()
 
     def test_precipitation_uses_accumulation_and_actual_intervals(self):
         from weather.atmosphere.archive import AtmosphereRun

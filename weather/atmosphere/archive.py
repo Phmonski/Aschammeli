@@ -52,9 +52,7 @@ def dataset(*args, **kwargs):
     try:
         from netCDF4 import Dataset
     except ImportError as exc:
-        raise RuntimeError(
-            "3D archives need: pip install -r requirements.txt"
-        ) from exc
+        raise RuntimeError("3D archives need: pip install -r requirements.txt") from exc
     return Dataset(*args, **kwargs)
 
 
@@ -191,11 +189,25 @@ class AtmosphereRun:
     def times(self, stream="volume"):
         return tuple(self.metadata[stream + "_times"])
 
-    @lru_cache(maxsize=3)
-    def read(self, seconds, stream="volume"):
+    def frame_path(self, seconds, stream):
         if seconds not in self.times(stream):
             raise ValueError(f"No {stream} snapshot at {seconds:g} seconds")
-        with dataset(self.directory / stream / f"{seconds:015.6f}.nc") as f:
+        return self.directory / stream / f"{seconds:015.6f}.nc"
+
+    def fields(self, seconds, stream):
+        with dataset(self.frame_path(seconds, stream)) as f:
+            return tuple(
+                name for name in f.variables if name not in ("time", "x", "y", "z")
+            )
+
+    @lru_cache(maxsize=8)
+    def read_field(self, seconds, stream, field):
+        with dataset(self.frame_path(seconds, stream)) as f:
+            return np.asarray(f[field][0])
+
+    @lru_cache(maxsize=3)
+    def read(self, seconds, stream="volume"):
+        with dataset(self.frame_path(seconds, stream)) as f:
             return {
                 name: np.asarray(v[0])
                 for name, v in f.variables.items()
@@ -228,11 +240,11 @@ class AtmosphereRun:
 
     def slice(self, seconds, field, altitude_m=None):
         if altitude_m is None:
-            return self.read(seconds, "surface")[field]
+            return self.read_field(seconds, "surface", field)
         if not np.isfinite(altitude_m):
             raise ValueError("Altitude must be finite")
-        data = self.read(seconds)
-        height, values = data["height_msl"], data[field]
+        height = self.read_field(seconds, "volume", "height_msl")
+        values = self.read_field(seconds, "volume", field)
         # No vertical extrapolation, including the gap between terrain and first cell.
         hi = (height < altitude_m).sum(axis=0).clip(1, height.shape[0] - 1)
         lo = hi - 1
