@@ -2,7 +2,7 @@
   "world_map": "map/weltkarte.jpg",
   "source_svg": "map/midgard.svg",
   "watercolor_map": "map/Midgardkarte Wasserfarben.jpg",
-  "simulation_file": "midgard_nested_coriolis.py",
+  "simulation_file": "geography/world_geometry.py",
   "overrides_file": "geography_overrides.yaml",
   "reuse_simulation_geometry": true,
   "WORLD_RADIUS": 128.0,

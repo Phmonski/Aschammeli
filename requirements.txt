@@ -1,2 +1,2 @@
 -r requirements-geography.txt
-fipy==4.0.3
+netCDF4==1.7.4

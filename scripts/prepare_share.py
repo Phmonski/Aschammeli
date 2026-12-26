@@ -14,9 +14,12 @@ ROOT = Path(__file__).resolve().parents[1]
 ROOT_FILES = (
     "README.md",
     "CHANGELOG.md",
-    "VALIDATION.md",
+    "ATMOSPHERE_3D.md",
+    "ATMOSPHERE_3D_VALIDATION.md",
+    "SERVER_SETUP.md",
+    "Dockerfile",
+    ".dockerignore",
     "aschammeli.py",
-    "midgard_nested_coriolis.py",
     "launch.sh",
     "geography_config.json",
     "requirements.txt",
@@ -30,17 +33,24 @@ ROOT_FILES = (
 
 def source_files():
     files = {ROOT / name for name in ROOT_FILES}
-    for folder in ("weather", "geography", "scripts", "tests", "docs", ".github"):
+    for folder in ("weather", "geography", "scripts", "tests", "native", ".github"):
         for path in (ROOT / folder).rglob("*"):
             if not path.is_file() or path.is_symlink():
                 continue
             relative = path.relative_to(ROOT)
-            if "__pycache__" in relative.parts or relative.parts[:2] == (
-                "docs",
-                "history",
-            ):
+            if "__pycache__" in relative.parts:
                 continue
-            if path.suffix in (".py", ".md", ".json", ".png", ".sh", ".yml", ".yaml"):
+            if path.suffix in (
+                ".py",
+                ".md",
+                ".json",
+                ".png",
+                ".sh",
+                ".yml",
+                ".yaml",
+                ".H",
+                ".cpp",
+            ):
                 files.add(path)
     files.update((ROOT / "generated_geography").rglob("*.npz"))
     files.add(ROOT / "generated_geography/metadata.json")

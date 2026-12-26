@@ -1,1 +1,1 @@
-"""Midgard's reduced, three-level FiPy weather simulator."""
+"""Midgard's three-dimensional ERF weather simulator."""

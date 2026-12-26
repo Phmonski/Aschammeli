@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/erf-model/ERF.git",
+  "commit": "2d692c3ba457eeb02713b44ad6871d04d1641b8c",
+  "amrex_commit": "53fb957f5e136ed8317d584b75edd321c142d1c7",
+  "precision": "DOUBLE",
+  "mpi": true,
+  "gpu": false
+}

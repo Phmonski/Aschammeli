@@ -9,7 +9,7 @@ if sys.version_info < (3, 12):
 try:
     import tkinter
 except ImportError:
-    raise SystemExit('Install your distribution’s Python Tk bindings (Debian/Ubuntu: python3-tk).')
+    print('The desktop viewer needs Python Tk bindings (Debian/Ubuntu: python3-tk).', file=sys.stderr)
 PY
 "$python_bin" -m venv "$project_dir/.venv"
 "$project_dir/.venv/bin/python" -m pip install -r "$project_dir/requirements.txt"

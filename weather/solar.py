@@ -6,7 +6,6 @@ plane at night. This is a configurable illumination rule, not orbital mechanics.
 
 from dataclasses import dataclass
 import numpy as np
-from .radiation import darkness_weight
 
 SEASON_PHASE = {
     "spring": 0.0,
@@ -75,41 +74,12 @@ class SolarForcing:
         footprint = fraction * fraction * (3 - 2 * fraction)
         return footprint * altitude
 
-    def mean_over_step(self, x, y, hour, dt):
-        """Average moving light at <=7.5-minute intervals, even on Level 0."""
-        return self.mean_conditions(x, y, hour, dt)[0]
-
-    def mean_conditions(self, x, y, hour, dt):
-        """Average light and local darkness separately across dawn and dusk."""
-        count = max(1, int(np.ceil(dt / 0.125)))
-        result = np.zeros(np.broadcast_shapes(np.shape(x), np.shape(y)))
-        dark = np.zeros_like(result)
-        for i in range(count):
-            light = self.illumination(x, y, hour + (i + 0.5) * dt / count)
-            result += light
-            dark += darkness_weight(light)
-        return result / count, dark / count
-
     def daily_mean(self, x, y, hour):
         """Daily mean at fixed seasonal position, using half-hour quadrature."""
-        return self.daily_conditions(x, y, hour)[0]
-
-    def daily_conditions(self, x, y, hour):
-        """Mean illumination and darkness at the same seasonal position."""
         phase = self.seasonal_phase(hour)
         result = np.zeros(np.broadcast_shapes(np.shape(x), np.shape(y)))
-        dark = np.zeros_like(result)
         for clock in np.arange(0.25, 24, 0.5):
-            light = self.illumination(
+            result += self.illumination(
                 x, y, clock - self.config.start_hour, seasonal_phase=phase
             )
-            result += light
-            dark += darkness_weight(light)
-        return result / 48, dark / 48
-
-    def annual_mean(self, x, y):
-        """Reference mean for retaining the terrain-derived annual climatology."""
-        result = np.zeros(np.broadcast_shapes(np.shape(x), np.shape(y)))
-        for day in (np.arange(24) + 0.5) * self.config.sun_year_days / 24:
-            result += self.daily_mean(x, y, day * 24)
-        return result / 24
+        return result / 48

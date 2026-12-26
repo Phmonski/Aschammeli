@@ -95,7 +95,7 @@ class MidgardGeography:
         method: str | None = None,
         fill_value: float = np.nan,
     ) -> NDArray[Any]:
-        """Sample a field at arbitrary world points, including FiPy centers."""
+        """Sample a field at arbitrary world points."""
 
         if field not in self.data:
             raise KeyError(field)

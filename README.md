@@ -1,50 +1,37 @@
-# Aschammeli — Open Alpha
+# Aschammeli
 
-**Version 0.1.0a1.** A desktop weather simulator for a Dungeon Master's adventures in Midgard. Choose the party's region, season, D20 roll and duration; then click the map and scrub through hourly weather, or export an animation.
+Aschammeli simulates local weather on Midgard with the three-dimensional
+[Energy Research and Forecasting model](https://github.com/erf-model/ERF).
+It uses prepared Midgard geography, seasonal solar heating, and an initial
+atmospheric sounding to calculate wind, temperature, clouds, and precipitation
+through the atmospheric column.
 
-Aschammeli combines three nested FiPy grids, geographic seasonal climates, a tilted fantasy sun, cloud shading, rainfall and estimates of storms, thunder, snow, blizzards and hail. The original map spans 9,900 km at 110 km per model unit. Every saved step represents one hour.
+## Run locally
 
-## Linux setup
-
-Use Python 3.12 or newer. The current alpha was tested on Python 3.14. Install Python's Tk bindings and Cairo from your distribution. On Debian/Ubuntu:
-
-```sh
-sudo apt install python3 python3-venv python3-tk libcairo2 ffmpeg
-```
-
-Download and extract this repository, or clone it, then open a terminal in its directory:
+Use Linux with Python 3.12 or newer and the [ERF build prerequisites](ATMOSPHERE_3D.md#build-and-run).
+The desktop viewer also needs the Python Tk bindings.
 
 ```sh
 bash scripts/setup-linux.sh
-bash launch.sh
+.venv/bin/python scripts/build_erf.py --jobs 2
+bash launch.sh run-3d --centre-x 0 --centre-y 0 --sounding fair \
+  --width-km 16 --spacing-km 2 --levels 16 --hours 0.16666666666666666 \
+  --ranks 1 --surface-interval-s 60 --output runs/fair-smoke
+bash launch.sh view-3d runs/fair-smoke
 ```
 
-Setup creates a local `.venv` and installs Python dependencies. Launch does not install anything. FFmpeg is optional for MP4; GIF export works without it. The supplied runtime geography is ready to use
+Open the desktop launcher with `bash launch.sh`. Use `bash launch.sh regions`
+to list predefined regions and `bash launch.sh run-3d --help` for forecast
+settings. Completed forecasts can be queried by location, time, and altitude
+with `query-3d`.
 
-## First forecast
+## Model and server
 
-1. Choose a region and season, set a D20 roll, and start with **24 hours at resolution 4** for a quick preview.
-2. Generate the forecast. Full resolution provides more terrain detail and takes longer.
-3. Select **precipitation**, **precipitation_type**, **temperature**, **wind_speed**, or another layer. Click a point and move the hourly slider to read its weather.
-4. Save an animation as GIF or MP4, or reopen the forecast directory later. Saved runs live in `runs/` and are not added to Git.
+- [3D model guide](ATMOSPHERE_3D.md) covers settings, archive formats, checkpoint restart, and calibration commands.
+- [3D validation](ATMOSPHERE_3D_VALIDATION.md) records the fair-weather and storm tests, boundary studies, predictability experiments, and Earth comparisons.
+- [Server setup](SERVER_SETUP.md) covers Docker deployment and resource limits.
 
-Low rolls favor harsh weather; high rolls favor fair weather. They also apply a small ongoing bias: at the default influence of 0.05, evaporation ranges from +5% on a 1 to −5% on a 20, and pressure acceleration from +2.5% to −2.5%. **Weather settings → D20 weather bias = 0** restores initial-condition-only behavior. The future weather seed is separate. A fair start can still become stormy, and more evaporation does not guarantee more rain at every location.
-
-## Command line
-
-```sh
-.venv/bin/python aschammeli.py --version
-.venv/bin/python aschammeli.py regions
-.venv/bin/python aschammeli.py gui
-.venv/bin/python aschammeli.py run --region alba_chryseia --season summer \
-  --d20 20 --hours 24 --resolution 4 --output runs/first-forecast
-.venv/bin/python aschammeli.py gui runs/first-forecast
-.venv/bin/python aschammeli.py animate runs/first-forecast rain.gif \
-  --field precipitation_type --stride 2
-```
-
-Run `aschammeli.py run --help` for tuning options, including `--d20-influence`, `--weather-seed`, `--synoptic-strength` and `--convection-strength`. The former `midgard_nested_coriolis.py` entry point remains compatible with existing commands.
-
-## Open-alpha limitations
-
-This is a fantasy weather generator, not a calibrated forecasting system. Thunder, hail and blizzard labels are diagnostic potentials. The model does not resolve a vertical atmosphere, individual storms, lightning, hailstones, snow depth or visibility. Northern winds and mountain rainfall can become excessive; broad pressure patterns can remain persistent. Preview and full resolutions can produce different forecasts.
+The standard forecast uses a local domain with prescribed lateral conditions.
+The nested-domain experiments and Earth comparisons are available in
+[`scripts/erf`](scripts/erf). Generated forecasts and local build files are stored
+outside version control.
